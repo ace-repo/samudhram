@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pay fees</title>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#F6F4F8;color:#211B33}
+.w{max-width:420px;margin:0 auto;padding:20px}
+.c{background:#fff;border:1px solid #E4DFEC;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center}
+img{height:48px}
+.amt{font-size:40px;font-weight:700;color:#1C4F7A}
+a.b{display:block;width:100%;box-sizing:border-box;padding:16px;border-radius:12px;background:#0F6B6B;color:#fff;font-weight:700;font-size:18px;text-decoration:none}
+button{width:100%;padding:14px;border-radius:12px;border:1px solid #CFC8DC;background:#fff;font-size:16px;font-weight:600}
+.m{font-size:14px;color:#5E5873}
+</style></head><body><div class="w"><div class="c">
+<img src="logo.png" alt="Samudhram">
+<div class="m" id="note"></div>
+<div class="amt" id="amt"></div>
+<a class="b" id="go" href="#">Pay with UPI</a>
+<div class="m">Opens your UPI app (GPay, PhonePe, Paytm and others) with the amount filled in.</div>
+<div class="m">Or pay to UPI ID: <b id="upi"></b></div>
+<button id="copy">Copy UPI ID</button>
+</div></div>
+<script>
+var q=new URLSearchParams(location.search),pa=q.get('pa')||'',pn=q.get('pn')||'',am=q.get('am')||'',tn=q.get('tn')||'Fee';
+document.getElementById('note').textContent=tn;
+document.getElementById('upi').textContent=pa;
+if(am&&am!=='0'){document.getElementById('amt').textContent='₹'+Number(am).toLocaleString('en-IN');}
+var u='upi://pay?pa='+encodeURIComponent(pa)+'&pn='+encodeURIComponent(pn)+(am&&am!=='0'?'&am='+encodeURIComponent(am):'')+'&cu=INR&tn='+encodeURIComponent(tn);
+document.getElementById('go').href=u;
+document.getElementById('copy').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(pa).then(function(){document.getElementById('copy').textContent='Copied'})};
+</script></body></html>
